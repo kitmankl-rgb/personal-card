@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林三榮 - 新家園協會人才服務部總經理</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f7f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        /* 頁頭樣式 */
+        header {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8bb8 100%);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a5f7a;
+            font-size: 36px;
+            font-weight: bold;
+        }
+        
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .position {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .organization {
+            font-size: 16px;
+            margin-bottom: 5px;
+            opacity: 0.85;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .contact-info i {
+            margin-right: 5px;
+        }
+        
+        /* 主要內容區域 */
+        .main-content {
+            padding: 25px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            background-color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            background-color: #f0f7ff;
+            padding: 18px 25px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a5f7a;
+            border-left: 5px solid #2a8bb8;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 22px;
+        }
+        
+        /* 可折疊內容 */
+        details {
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        details:last-child {
+            border-bottom: none;
+        }
+        
+        summary {
+            padding: 18px 25px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+        
+        summary:hover {
+            background-color: #f9f9f9;
+        }
+        
+        summary::after {
+            content: '+';
+            font-size: 22px;
+            font-weight: 300;
+            color: #2a8bb8;
+            transition: transform 0.3s;
+        }
+        
+        details[open] summary::after {
+            content: '−';
+        }
+        
+        .service-details {
+            padding: 0 25px 25px 25px;
+            background-color: #fdfdfd;
+        }
+        
+        .service-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .service-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .service-item-title {
+            font-weight: 600;
+            color: #1a5f7a;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .service-item-content {
+            color: #555;
+            font-size: 15px;
+        }
+        
+        /* 按鈕樣式 */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .btn-primary {
+            background-color: #2a8bb8;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1a5f7a;
+        }
+        
+        .btn-secondary {
+            background-color: #f0f7ff;
+            color: #2a8bb8;
+            border: 1px solid #2a8bb8;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e1effa;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        /* 模態框樣式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            background-color: #1a5f7a;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-size: 20px;
+        }
+        
+        .close-modal {
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .modal-body {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #2a8bb8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #1a5f7a;
+        }
+        
+        /* 二維碼樣式 */
+        .qrcode-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .qrcode {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .qrcode-hint {
+            color: #555;
+            font-size: 15px;
+        }
+        
+        /* 底部導航 */
+        footer {
+            background-color: #1a5f7a;
+            color: white;
+            padding: 30px 25px;
+        }
+        
+        .footer-title {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        
+        .footer-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .footer-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .footer-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-btn i {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .footer-btn span {
+            font-size: 14px;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 600px) {
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                min-width: 100%;
+            }
+            
+            .footer-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 頁頭：個人名片信息 -->
+        <header>
+            <div class="logo">NHA</div>
+            <h1 class="name">林三榮</h1>
+            <div class="position">人才服務部總經理</div>
+            <div class="organization">新家園協會 New Home Association</div>
+            <div class="contact-info">
+                <div><i class="fas fa-phone"></i> 直線: (852) 2129 5290</div>
+                <div><i class="fas fa-mobile-alt"></i> 手提: (852) 5137 6511</div>
+                <div><i class="fas fa-envelope"></i> linsanrong@nha.org.hk</div>
+            </div>
+        </header>
+        
+        <!-- 主要內容區域 -->
+        <div class="main-content">
+            <!-- 特色服務：子女教育服務 -->
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-graduation-cap"></i> 特色服務
+                </div>
+                
+                <details>
+                    <summary>子女教育服務</summary>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <div class="service-item-title">一、語言支援</div>
+                            <div class="service-item-content">Toefl Junior（小托福）、香港中學英語沉浸課程</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">二、學科銜接</div>
+                            <div class="service-item-content">香港DSE適應課程、新來港學童銜接課程</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">三、升學規劃/輔導</div>
+                            <div class="service-item-content">擇校升學、插班輔導、學習策略、考試技巧支援服務、全人發展計劃</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">四、講座與活動</div>
+                            <div class="service-item-content">公益講座論壇、跨境交流、研學實習、比賽表演、跨境協助</div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-primary" id="consultBtn">
+                                <i class="fas fa-calendar-check"></i> 預約諮詢
+                            </button>
+                            <button class="btn btn-secondary" id="downloadPdfBtn">
+                                <i class="fas fa-file-pdf"></i> 下載教育資源服務簡介
+                            </button>
+                        </div>
+                    </div>
+                </details>
+            </section>
+            
+            <!-- 公益諮詢 -->
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-hands-helping"></i> 公益諮詢
+                </div>
+                
+                <details>
+                    <summary>人才來港服務 - 助您順利來港發展</summary>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <div class="service-item-title">一、高端人才通行證計劃（高才）</div>
+                            <div class="service-item-content">面向高收入人士和世界頂尖大學畢業生</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">二、優秀人才入境計劃（優才）</div>
+                            <div class="service-item-content">面向具有良好教育背景的高技術人才</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">三、輸入內地人才計劃（專才）</div>
+                            <div class="service-item-content">面向具備香港所需技能的內地專業人才</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">四、香港留學進修計劃</div>
+                            <div class="service-item-content">提供博士、碩士、學士等多元學位選擇</div>
+                        </div>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>人才留港服務 - 從就業到創業的全面支援</summary>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <div class="service-item-title">一、就業配對服務</div>
+                            <div class="service-item-content">協助人才對接優質就業機會</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">二、創業支援服務</div>
+                            <div class="service-item-content">提供創業資源和政策諮詢</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">三、住房安居服務</div>
+                            <div class="service-item-content">協助解決住房需求</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">四、续簽服務</div>
+                            <div class="service-item-content">協助人才合規解決续簽問題</div>
+                        </div>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>人才融港服務 - 助您適應及融入香港</summary>
+                    <div class="service-details">
+                        <div class="service-item">
+                            <div class="service-item-title">一、新來港人才社群</div>
+                            <div class="service-item-content">構建人才交流網絡平台</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">二、社區融合活動</div>
+                            <div class="service-item-content">組織各類社區融入活動</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">三、文化適應支援</div>
+                            <div class="service-item-content">協助了解香港文化和生活方式</div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-item-title">四、政策資訊服務</div>
+                            <div class="service-item-content">提供最新政策解讀和諮詢</div>
+                        </div>
+                    </div>
+                </details>
+            </section>
+            
+            <!-- 了解更多 -->
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle"></i> 了解更多
+                </div>
+                
+                <div style="padding: 25px;">
+                    <div class="service-item">
+                        <div class="service-item-title">了解新家園協會</div>
+                        <div class="service-item-content">機構介紹</div>
+                        <button class="btn btn-secondary" id="downloadOrgPdfBtn" style="margin-top: 15px;">
+                            <i class="fas fa-download"></i> 下載機構介紹PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- 頁尾：功能按鈕 -->
+        <footer>
+            <div class="footer-title">聯絡方式</div>
+            <div class="footer-buttons">
+                <div class="footer-btn" id="callBtn">
+                    <i class="fas fa-phone"></i>
+                    <span>撥打電話</span>
+                </div>
+                <div class="footer-btn" id="emailBtn">
+                    <i class="fas fa-envelope"></i>
+                    <span>發送郵件</span>
+                </div>
+                <div class="footer-btn" id="wechatBtn">
+                    <i class="fab fa-weixin"></i>
+                    <span>添加微信</span>
+                </div>
+                <div class="footer-btn" id="websiteBtn">
+                    <i class="fas fa-globe"></i>
+                    <span>訪問網站</span>
+                </div>
+            </div>
+            <div class="copyright">
+                新家園協會 NEW HOME ASSOCIATION<br>
+                平等 · 關愛 · 尊重 · 團結 · 卓越
+            </div>
+        </footer>
+    </div>
+    
+    <!-- 預約諮詢模態框 -->
+    <div class="modal" id="consultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>預約諮詢</h3>
+                <span class="close-modal" id="closeConsultModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="consultForm">
+                    <div class="form-group">
+                        <label for="parentName">家長姓名（必填）</label>
+                        <input type="text" id="parentName" name="parentName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">聯繫電話（必填）</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wechat">微信號（選填）</label>
+                        <input type="text" id="wechat" name="wechat">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="childAge">子女年齡/年級（必填）</label>
+                        <input type="text" id="childAge" name="childAge" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>感興趣的服務（可多選）</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service1" name="service" value="語言支援">
+                                <label for="service1">語言支援</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service2" name="service" value="學科銜接">
+                                <label for="service2">學科銜接</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service3" name="service" value="升學規劃/輔導">
+                                <label for="service3">升學規劃/輔導</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service4" name="service" value="講座與活動">
+                                <label for="service4">講座與活動</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service5" name="service" value="其他">
+                                <label for="service5">其他</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="consultContent">諮詢內容（選填）</label>
+                        <textarea id="consultContent" name="consultContent"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">提交諮詢</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 微信二維碼模態框 -->
+    <div class="modal" id="wechatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加微信</h3>
+                <span class="close-modal" id="closeWechatModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="qrcode-container">
+                    <!-- 請將此處替換為您的真實二維碼 -->
+                    <div class="qrcode">
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 16px; font-weight: bold; margin-bottom: 10px; color: #333;">微信二維碼</div>
+                            <div style="font-size: 18px; color: #1a5f7a; font-weight: bold; margin-bottom: 10px;">lsr20281000</div>
+                            <div style="font-size: 12px; color: #666;">請掃描添加好友</div>
+                        </div>
+                    </div>
+                    <p class="qrcode-hint">請掃描上方二維碼添加好友</p>
+                    <p style="margin-top: 15px; color: #777;">微信號：lsr20281000</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 撥打電話確認模態框 -->
+    <div class="modal" id="callConfirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>撥打電話</h3>
+                <span class="close-modal" id="closeCallModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 20px;">
+                    <p style="font-size: 18px; margin-bottom: 25px;">確定撥打電話嗎？</p>
+                    <p style="font-size: 24px; font-weight: 600; color: #1a5f7a; margin-bottom: 30px;">+852 5137 6511</p>
+                    <div style="display: flex; gap: 15px; justify-content: center;">
+                        <button class="btn btn-secondary" id="cancelCall" style="min-width: 120px;">取消</button>
+                        <button class="btn btn-primary" id="confirmCall" style="min-width: 120px;">撥打</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // DOM元素
+        const consultBtn = document.getElementById('consultBtn');
+        const consultModal = document.getElementById('consultModal');
+        const closeConsultModal = document.getElementById('closeConsultModal');
+        
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const downloadOrgPdfBtn = document.getElementById('downloadOrgPdfBtn');
+        
+        const callBtn = document.getElementById('callBtn');
+        const callConfirmModal = document.getElementById('callConfirmModal');
+        const cancelCall = document.getElementById('cancelCall');
+        const confirmCall = document.getElementById('confirmCall');
+        const closeCallModal = document.getElementById('closeCallModal');
+        
+        const emailBtn = document.getElementById('emailBtn');
+        const wechatBtn = document.getElementById('wechatBtn');
+        const wechatModal = document.getElementById('wechatModal');
+        const closeWechatModal = document.getElementById('closeWechatModal');
+        
+        const websiteBtn = document.getElementById('websiteBtn');
+        const consultForm = document.getElementById('consultForm');
+        
+        // 打開預約諮詢模態框
+        consultBtn.addEventListener('click', () => {
+            consultModal.style.display = 'flex';
+        });
+        
+        // 關閉預約諮詢模態框
+        closeConsultModal.addEventListener('click', () => {
+            consultModal.style.display = 'none';
+        });
+        
+        // 點擊模態框外部關閉
+        window.addEventListener('click', (e) => {
+            if (e.target === consultModal) {
+                consultModal.style.display = 'none';
+            }
+            if (e.target === callConfirmModal) {
+                callConfirmModal.style.display = 'none';
+            }
+            if (e.target === wechatModal) {
+                wechatModal.style.display = 'none';
+            }
+        });
+        
+        // 下載教育資源服務簡介PDF
+        downloadPdfBtn.addEventListener('click', () => {
+            // 這裡可以替換為真實的PDF文件鏈接
+            const pdfUrl = '教育資源服務簡介.pdf'; // 替換為您的PDF文件鏈接
+            const link = document.createElement('a');
+            link.href = pdfUrl;
+            link.download = '教育資源服務簡介.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+        // 下載機構介紹PDF
+        downloadOrgPdfBtn.addEventListener('click', () => {
+            // 這裡可以替換為真實的PDF文件鏈接
+            const pdfUrl = '新家園協會機構介紹.pdf'; // 替換為您的PDF文件鏈接
+            const link = document.createElement('a');
+            link.href = pdfUrl;
+            link.download = '新家園協會機構介紹.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+        // 撥打電話功能
+        callBtn.addEventListener('click', () => {
+            callConfirmModal.style.display = 'flex';
+        });
+        
+        closeCallModal.addEventListener('click', () => {
+            callConfirmModal.style.display = 'none';
+        });
+        
+        cancelCall.addEventListener('click', () => {
+            callConfirmModal.style.display = 'none';
+        });
+        
+        confirmCall.addEventListener('click', () => {
+            callConfirmModal.style.display = 'none';
+            // 實際撥打電話（在移動設備上會觸發電話功能）
+            window.location.href = 'tel:+85251376511';
+        });
+        
+        // 發送郵件功能
+        emailBtn.addEventListener('click', () => {
+            window.location.href = 'mailto:linsanrong@nha.org.hk?subject=諮詢服務';
+        });
+        
+        // 添加微信功能
+        wechatBtn.addEventListener('click', () => {
+            wechatModal.style.display = 'flex';
+        });
+        
+        closeWechatModal.addEventListener('click', () => {
+            wechatModal.style.display = 'none';
+        });
+        
+        // 訪問網站功能
+        websiteBtn.addEventListener('click', () => {
+            window.open('https://nha.org.hk/#/', '_blank');
+        });
+        
+        // 提交諮詢表單 - 使用mailto方式（無需後端）
+        consultForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 收集表單數據
+            const formData = new FormData(consultForm);
+            const data = {};
+            formData.forEach((value, key) => {
+                if (key === 'service') {
+                    if (!data[key]) data[key] = [];
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            });
+            
+            // 生成郵件內容
+            let subject = '教育服務諮詢 - ' + data.parentName;
+            let body = '家長姓名: ' + data.parentName + '%0D%0A';
+            body += '聯繫電話: ' + data.phone + '%0D%0A';
+            body += '微信號: ' + (data.wechat || '未提供') + '%0D%0A';
+            body += '子女年齡/年級: ' + data.childAge + '%0D%0A';
+            body += '感興趣的服務: ' + (data.service ? data.service.join(', ') : '未選擇') + '%0D%0A';
+            body += '諮詢內容: ' + (data.consultContent || '未提供') + '%0D%0A%0D%0A';
+            body += '--- 此郵件來自個人名片H5頁面 ---';
+            
+            // 使用mailto發送郵件（用戶需要確認發送）
+            window.location.href = 'mailto:linsanrong@nha.org.hk?subject=' + encodeURIComponent(subject) + '&body=' + body;
+            
+            // 關閉模態框並顯示成功消息
+            consultModal.style.display = 'none';
+            setTimeout(() => {
+                alert('郵件客戶端已打開，請確認發送郵件。我們收到後將盡快與您聯繫！');
+                consultForm.reset();
+            }, 500);
+        });
+        
+        // 添加簡單的二維碼生成（靜態）
+        // 如果您有真實的二維碼圖片，可以替換qrcode div中的內容
+        // 例如：<img src="qrcode.jpg" alt="微信二維碼" style="width: 100%; height: 100%;">
+    </script>
+</body>
+</html>
